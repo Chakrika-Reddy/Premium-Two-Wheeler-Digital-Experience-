@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeZone Showroom | Premium Motorcycles</title>
+
+    <style>
+        /* GLOBAL STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: white;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0, 0, 0, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #222;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span { color: #ff3b3b; }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: #ff3b3b; }
+
+        .login-btn {
+            background: #ff3b3b;
+            border: none;
+            padding: 8px 22px;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url("https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2070&auto=format&fit=crop") center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: clamp(32px, 5vw, 60px); }
+        .hero span { color: #ff3b3b; }
+        .hero p { margin: 20px 0; font-size: 20px; color: #ccc; }
+
+        .hero button {
+            padding: 15px 35px;
+            background: #ff3b3b;
+            border: none;
+            border-radius: 4px;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover { background: #d32f2f; }
+
+        /* BIKES SECTION */
+        .bikes {
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .bikes h2 { font-size: 36px; margin-bottom: 40px; }
+
+        .bike-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .bike-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #333;
+            transition: 0.3s;
+        }
+
+        .bike-card:hover { transform: translateY(-10px); }
+
+        .bike-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background-color: #222; /* Fallback color */
+        }
+
+        .bike-info { padding: 25px; text-align: left; }
+        .bike-info h3 { font-size: 22px; margin-bottom: 10px; }
+        .price { color: #ff3b3b; font-size: 20px; font-weight: bold; margin-bottom: 10px; }
+        .bike-info p { color: #bbb; font-size: 14px; margin-bottom: 20px; }
+
+        .bike-info button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            background: #333;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .bike-info button:hover { background: #444; }
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 100px 5%;
+            text-align: center;
+            background: #050505;
+        }
+
+        .about h2 { font-size: 40px; margin-bottom: 20px; }
+        .about h2 span { color: #ff3b3b; }
+        .about p { max-width: 800px; margin: 0 auto 40px; color: #bbb; }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+            border-bottom: 4px solid #ff3b3b;
+        }
+
+        /* CONTACT SECTION */
+        .contact {
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .contact form {
+            max-width: 600px;
+            margin: 40px auto 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact input, .contact textarea {
+            padding: 15px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        .contact button {
+            padding: 15px;
+            background: #ff3b3b;
+            border: none;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* LOGIN POPUP */
+        .login-popup {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .login-box {
+            background: #1a1a1a;
+            padding: 40px;
+            width: 350px;
+            border-radius: 10px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 0 20px rgba(255, 59, 59, 0.2);
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #333;
+            color: white;
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background: #ff3b3b;
+            border: none;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 15px; right: 20px;
+            cursor: pointer;
+            font-size: 20px;
+        }
+
+        /* RESPONSIVE NAV */
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .nav-links { display: none; } /* Hide for simplicity on mobile */
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Bike<span>Zone</span></div>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#bikes">Bikes</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="login-btn" onclick="openLogin()">Login</button></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <h1>Welcome to <span>BikeZone</span> Showroom</h1>
+        <p>Feel the Speed. Own the Road.</p>
+        <button onclick="location.href='#bikes'">Explore Collection</button>
+    </header>
+
+    <section class="bikes" id="bikes">
+        <h2>Our Featured Bikes</h2>
+        <div class="bike-container">
+
+            <div class="bike-card">
+                <img src="https://images.unsplash.com/photo-1622185135505-2d795003994a?q=80&w=2070&auto=format&fit=crop" alt="Royal Enfield Classic 350">
+                <div class="bike-info">
+                    <h3>Royal Enfield Classic 350</h3>
+                    <div class="price">₹1,93,000</div>
+                    <p>Experience the heritage and legendary thump of the modern classic.</p>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+            <div class="bike-card">
+                <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?q=80&w=1974&auto=format&fit=crop" alt="Yamaha R15 V4">
+                <div class="bike-info">
+                    <h3>Yamaha R15 V4</h3>
+                    <div class="price">₹1,82,000</div>
+                    <p>Track-inspired sportbike delivering thrilling speed and aerodynamics.</p>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+            <div class="bike-card">
+                <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?q=80&w=2070&auto=format&fit=crop" alt="KTM Duke 390">
+                <div class="bike-info">
+                    <h3>KTM Duke 390</h3>
+                    <div class="price">₹3,11,000</div>
+                    <p>Raw power meets street agility. Built for the corner rockets.</p>
+                    <button>View Details</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>About <span>Us</span></h2>
+        <p>BikeZone is your ultimate destination for high-performance motorcycles. We specialize in bringing the world's most iconic brands under one roof, providing enthusiasts with expert guidance and premium service.</p>
+        
+        <div class="features">
+            <div class="feature">
+                <h4>Wide Range</h4>
+                <p>Top global brands available.</p>
+            </div>
+            <div class="feature">
+                <h4>Best Pricing</h4>
+                <p>Competitive rates & deals.</p>
+            </div>
+            <div class="feature">
+                <h4>Easy Finance</h4>
+                <p>Flexible EMI options.</p>
+            </div>
+            <div class="feature">
+                <h4>Expert Service</h4>
+                <p>Certified maintenance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2>Contact <span>Us</span></h2>
+        <p>Have a question or want a test ride? Send us a message!</p>
+        <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="5" placeholder="Which bike are you interested in?" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <div class="login-popup" id="loginPopup">
+        <div class="login-box">
+            <span class="close" onclick="closeLogin()">✖</span>
+            <h2>User Login</h2>
+            <input type="text" id="username" placeholder="Username">
+            <input type="password" id="password" placeholder="Password">
+            <button onclick="saveLogin()">Login</button>
+        </div>
+    </div>
+
+    <script>
+        function openLogin() {
+            document.getElementById("loginPopup").style.display = "flex";
+        }
+
+        function closeLogin() {
+            document.getElementById("loginPopup").style.display = "none";
+        }
+
+        function saveLogin() {
+            let u = document.getElementById("username").value;
+            let p = document.getElementById("password").value;
+            if(u && p) {
+                alert("Login Details Saved Locally!");
+                closeLogin();
+            } else {
+                alert("Please enter details.");
+            }
+        }
+    </script>
+</body>
+</html>
